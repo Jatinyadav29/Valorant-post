@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Valorant Posts</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="create-post-body">
+    <h1 class="page-title">Create a New Post</h1>
+    <div class="form-container">
+      <form action="/posts" method="post" class="create-post-form">
+        <input
+          type="text"
+          placeholder="Enter URL of Image"
+          name="image"
+          class="form-input"
+        />
+        <textarea
+          placeholder="Write your post content..."
+          id="post-info"
+          name="content"
+          class="form-textarea"
+        ></textarea>
+        <button type="submit" class="submit-btn">Create Post</button>
+      </form>
+    </div>
+  </body>
+</html>

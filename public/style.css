@@ -1,0 +1,375 @@
+/* style.css */
+
+/* 1) Import Jost from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --bg: #f6f7fb;
+  --card-bg: #ffffff;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --accent: #0f9d58;
+  --like: #ef4444;
+  --view: #2563eb;
+  --edit: #10b981;
+  --button-bg: rgba(15, 23, 36, 0.04);
+  --shadow-1: 0 8px 30px rgba(2, 6, 23, 0.08);
+  --shadow-2: 0 20px 40px rgba(2, 6, 23, 0.1);
+  --radius: 16px;
+  --pill-radius: 999px;
+  --transition: 350ms cubic-bezier(0.22, 0.9, 0.38, 1);
+}
+
+/* Reset / base */
+* {
+  box-sizing: border-box;
+  font-family: "Jost", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: rgb(255, 211, 211);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text);
+}
+
+/* Page title */
+h1 {
+  margin: 1.25rem auto 1.75rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 100px;
+  letter-spacing: 0.2px;
+  color: var(--text);
+}
+
+/* POSTS GRID: controls layout of cards (exactly 2 per row on wide screens) */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* exactly 2 columns */
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 5rem; /* bottom padding reserved for future button */
+}
+
+/* Responsive: 1 column on small screens */
+@media (max-width: 900px) {
+  .posts-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-bottom: 4rem;
+  }
+}
+
+/* Card (was .container previously centered — now it fills grid column) */
+.container {
+  background: var(--card-bg);
+  border-radius: calc(var(--radius) + 4px);
+  padding: 20px;
+  box-shadow: var(--shadow-1);
+  border: 1px solid rgba(15, 23, 36, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform var(--transition), box-shadow var(--transition);
+  width: 100%; /* ensures it fills the grid column */
+  align-self: start;
+}
+
+/* Hover lift */
+.container:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-2);
+}
+
+/* Image wrapper: fixed aspect ratio + overflow hidden */
+.post-image {
+  width: 100%;
+  aspect-ratio: 16 / 10; /* consistent crop */
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.01));
+  position: relative;
+}
+
+/* Image must fill the area and stay centered */
+.post-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--transition), filter var(--transition);
+  transform-origin: center center;
+}
+
+/* small parallax-like scale on card hover */
+.container:hover .post-image img {
+  transform: scale(1.035);
+  filter: saturate(1.03) contrast(1.02);
+}
+
+/* Content (text + account) */
+.content {
+  padding: 0 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.post-info {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.1px;
+}
+
+/* account name (switched to class) */
+.account {
+  margin: 0;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 1.05rem;
+  transition: color var(--transition), transform var(--transition);
+}
+
+/* subtle micro interaction for account (hover) */
+.account:hover {
+  transform: translateX(3px);
+  color: color-mix(in srgb, var(--accent) 80%, black 10%);
+}
+
+/* Buttons row */
+.post-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 2px;
+}
+
+/* Generic pill button */
+.post-buttons button {
+  appearance: none;
+  border: 1px solid rgb(185, 185, 185);
+  padding: 10px 14px;
+  border-radius: var(--pill-radius);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  background: var(--button-bg);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.04);
+  transition: transform var(--transition), box-shadow var(--transition),
+    background-color var(--transition), color var(--transition);
+}
+
+/* Hover/press */
+.post-buttons button:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(2, 6, 23, 0.1);
+}
+.post-buttons button:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* Focus (accessibility) */
+.post-buttons button:focus {
+  outline: 3px solid rgba(37, 99, 235, 0.12);
+  outline-offset: 3px;
+}
+
+/* Per-button color accents */
+.like {
+  color: var(--like);
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.07);
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+/* Click animation */
+.like:active {
+  transform: scale(0.9);
+}
+
+/* Liked state */
+.like.liked {
+  background: var(--like);
+  color: white;
+  border-color: var(--like);
+  transform: scale(1.1);
+}
+
+.view {
+  color: var(--view);
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.07);
+}
+.edit {
+  color: var(--edit);
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.07);
+}
+.share {
+  color: var(--text);
+  background: rgba(15, 23, 36, 0.04);
+  border: 1px solid rgba(15, 23, 36, 0.06);
+}
+
+/* Small screens: ensure buttons stack nicely */
+@media (max-width: 600px) {
+  .container {
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .post-info {
+    font-size: 0.98rem;
+  }
+  .post-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .post-buttons button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* New Post button wrapper: centers the button below grid */
+.new-post-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 3rem; /* bottom padding for spacing from page end */
+  display: flex;
+  justify-content: center;
+}
+
+/* New Post button style */
+.new-post-btn {
+  appearance: none;
+  border: 0;
+  padding: 14px 28px;
+  border-radius: var(--pill-radius);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  background-color: aliceblue;
+  color: rgb(0, 0, 0);
+  box-shadow: 0 8px 20px rgba(157, 15, 15, 0.18);
+  transition: transform var(--transition), box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+/* Hover + Active states */
+.new-post-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  background-color: white;
+}
+.new-post-btn:active {
+  transform: translateY(-1px) scale(0.98);
+  box-shadow: 0 6px 16px rgba(92, 0, 0, 0.2);
+}
+
+/* Focus ring for accessibility */
+.new-post-btn:focus {
+  outline: 3px solid rgba(165, 13, 13, 0.3);
+  outline-offset: 3px;
+}
+
+/* Create Post Page Styling */
+.create-post-body {
+  background-color: rgb(255, 211, 211);
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-title {
+  margin-top: 50px;
+  font-size: 5rem;
+  color: #000000;
+}
+
+.form-container {
+  background: rgb(255, 255, 255);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  max-width: 500px;
+  width: 90%;
+  margin-top: 30px;
+}
+
+.create-post-form {
+  display: flex;
+  padding: 25px;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.25);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: 2px solid #ff4655; /* Valorant red accent */
+}
+
+.form-textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.submit-btn {
+  padding: 12px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #ff4655; /* Valorant red */
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease-in-out, transform 0.2s;
+}
+
+.submit-btn:hover {
+  background: #e63e4c;
+  transform: scale(0.98);
+}

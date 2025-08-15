@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valorant Posts</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Valorant Posts</h1>
+    <main class="posts-grid">
+      <% for(post of posts) { %>
+      <div class="container">
+        <div class="post-image">
+          <img src="<%= post.img %>" alt="Valorant" />
+        </div>
+        <div class="content">
+          <p class="post-info"><%= post.content %></p>
+          <h3 class="account">@Valorant</h3>
+        </div>
+        <div class="post-buttons">
+          <div><button class="like">👍 Like</button></div>
+          <div>
+            <a href="/posts/<%= post.id %>"
+              ><button class="view">👁️ View Post</button></a
+            >
+          </div>
+          <div>
+            <a href="/posts/<%= post.id %>/edit"
+              ><button class="edit">✍️ Edit Post</button></a
+            >
+          </div>
+          <div>
+            <form action="/posts/<%= post.id %>?method=DELETE" method="post">
+              <button class="share">🗑️ delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <% } %>
+    </main>
+    <div class="new-post-wrapper">
+      <a href="/posts/new"
+        ><button class="new-post-btn">➕ Create New Post</button></a
+      >
+    </div>
+    <script>
+      document.querySelectorAll(".like").forEach((likeBtn) => {
+        likeBtn.addEventListener("click", () => {
+          likeBtn.classList.toggle("liked");
+          if (likeBtn.classList.contains("liked")) {
+            console.log("liked");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

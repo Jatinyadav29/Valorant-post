@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Valorant Posts</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body class="create-post-body">
+    <h1 class="page-title">Edit Post</h1>
+    <main class="posts-grid">
+      <div class="container">
+        <div class="post-image">
+          <img src="<%= post.img %>" alt="Valorant" />
+        </div>
+        <div class="content">
+          <form
+            action="/posts/<%= post.id %>?method=PATCH"
+            method="post"
+            class="create-post-form"
+          >
+            <textarea name="content" rows="6"><%= post.content %></textarea>
+            <button type="submit" class="submit-btn">Confirm</button>
+          </form>
+          <h3 class="account">@Valorant</h3>
+        </div>
+        <!-- <div class="form-container"></div> -->
+        <a href="/posts"><button class="new-post-btn">Back to Posts</button></a>
+      </div>
+    </main>
+  </body>
+</html>
